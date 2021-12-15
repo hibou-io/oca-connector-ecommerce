@@ -70,5 +70,6 @@ class TestInvoiceEvent(common.TransactionCase):
                 .create({"journal_id": self.journal.id})
             )
             register_payments.action_create_payments()
-            self.assertEqual(self.invoice.payment_state, "paid")
+            # Doesn't always reach this state.
+            self.assertIn(self.invoice.payment_state, ("paid", "in_payment"))
             mock_event("on_invoice_paid").notify.assert_any_call(self.invoice)

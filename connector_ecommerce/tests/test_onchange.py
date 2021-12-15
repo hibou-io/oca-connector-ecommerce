@@ -4,6 +4,7 @@
 
 from contextlib import contextmanager
 
+from odoo import Command
 import odoo.tests.common as common
 
 from odoo.addons.component.tests.common import TransactionComponentRegistryCase
@@ -19,6 +20,8 @@ class TestOnchange(TransactionComponentRegistryCase):
 
     def setUp(self):
         super().setUp()
+        self._setup_registry(self)
+        self.comp_registry.load_components("connector")
         self.collection = self.env["collection.base"]
         OnChangeManager._build_component(self.comp_registry)
         SaleOrderOnChange._build_component(self.comp_registry)
@@ -41,6 +44,10 @@ class TestOnchange(TransactionComponentRegistryCase):
                 yield work.component_by_name("base")
 
         self.get_base = get_base
+
+    def tearDown(self):
+        self._teardown_registry(self)
+        super().tearDown()
 
     def test_play_onchange(self):
         """ Play the onchange ConnectorUnit on a sales order """
@@ -125,8 +132,8 @@ class TestOnchange(TransactionComponentRegistryCase):
         line = order["order_line"][0][2]
         self.assertEqual(line["name"], "My Real Name")
         self.assertEqual(line["product_uom"], product.uom_id.id)
-        self.assertEqual(line["tax_id"], [(5,), (4, tax.id)])
+        self.assertEqual(line["tax_id"], [Command.clear(), Command.link(tax.id)])
         line = extra_lines[0][2]
         self.assertEqual(line["name"], "Line 2")
         self.assertEqual(line["product_uom"], product.uom_id.id)
-        self.assertEqual(line["tax_id"], [(5,), (4, tax.id)])
+        self.assertEqual(line["tax_id"], [Command.clear(), Command.link(tax.id)])

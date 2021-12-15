@@ -59,6 +59,7 @@ class SaleOrder(models.Model):
         string="A parent sales order needs cancel",
         help="A parent sales order has been canceled on the backend"
         " and needs to be canceled.",
+        recursive=True,
     )
 
     @api.depends("canceled_in_backend", "cancellation_resolved")
