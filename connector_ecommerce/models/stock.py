@@ -20,11 +20,11 @@ class StockPicking(models.Model):
                 self._event("on_tracking_number_added").notify(record)
         return res
 
-    def action_done(self):
+    def _action_done(self):
         # The key in the context avoid the event to be fired in
-        # StockMove.action_done(). Allow to handle the partial pickings
+        # StockMove._action_done(). Allow to handle the partial pickings
         self_context = self.with_context(__no_on_event_out_done=True)
-        result = super(StockPicking, self_context).action_done()
+        result = super(StockPicking, self_context)._action_done()
         for picking in self:
             method = "partial" if picking.related_backorder_ids else "complete"
             if picking.picking_type_id.code == "outgoing":

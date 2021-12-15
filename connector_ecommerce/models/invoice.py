@@ -7,8 +7,8 @@ from odoo import models
 class AccountMove(models.Model):
     _inherit = "account.move"
 
-    def post(self):
-        super().post()
+    def _post(self, soft=True):
+        super()._post(soft=soft)
         self.notify_invoice_validate()
 
     def action_invoice_paid(self):
@@ -19,6 +19,6 @@ class AccountMove(models.Model):
 
     def notify_invoice_validate(self):
         for record in self.filtered(
-            lambda m: m.invoice_payment_state == "not_paid" and m.type == "out_invoice"
+            lambda m: m.payment_state == "not_paid" and m.move_type == "out_invoice"
         ):
             self._event("on_invoice_validated").notify(record)

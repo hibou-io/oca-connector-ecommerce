@@ -4,7 +4,7 @@
 
 {
     "name": "Connector for E-Commerce",
-    "version": "13.0.1.0.0",
+    "version": "14.0.1.0.0",
     "category": "Hidden",
     "author": "Camptocamp,Akretion,Odoo Community Association (OCA)",
     "website": "http://odoo-connector.com",
@@ -18,7 +18,6 @@
     ],
     "data": [
         "security/security.xml",
-        "security/ir.model.access.csv",
         "wizard/sale_ignore_cancel_view.xml",
         "data/ecommerce_data.xml",
         "views/sale_view.xml",

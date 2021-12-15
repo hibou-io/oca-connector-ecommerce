@@ -19,7 +19,7 @@ class TestInvoiceEvent(common.TransactionCase):
         invoice_vals = {
             "partner_id": partner.id,
             "company_id": self.env.ref("base.main_company").id,
-            "type": "out_invoice",
+            "move_type": "out_invoice",
             "invoice_line_ids": [
                 (
                     0,
@@ -62,13 +62,13 @@ class TestInvoiceEvent(common.TransactionCase):
         mock_method = "odoo.addons.component_event.models.base.Base._event"
         with mock.patch(mock_method) as mock_event:
             self.assertEqual(self.invoice.state, "draft")
-            self.invoice.post()
+            self.invoice.action_post()
             self.assertEqual(self.invoice.state, "posted")
             register_payments = (
                 self.env["account.payment.register"]
-                .with_context(active_ids=self.invoice.ids)
+                .with_context(active_ids=self.invoice.ids, active_model=self.invoice._name)
                 .create({"journal_id": self.journal.id})
             )
-            register_payments.create_payments()
-            self.assertEqual(self.invoice.invoice_payment_state, "paid")
+            register_payments.action_create_payments()
+            self.assertEqual(self.invoice.payment_state, "paid")
             mock_event("on_invoice_paid").notify.assert_any_call(self.invoice)
