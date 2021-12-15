@@ -60,19 +60,25 @@ class ProductProduct(models.Model):
 
     @api.depends()
     def _compute_has_checkpoint(self):
-        checkpoint_model = self.env["connector.checkpoint"]
-        model_model = self.env["ir.model"]
-        model = model_model.search([("model", "=", "product.product")])
+        # checkpoints were removed to be replaced by activities
+        # for the time being, any activity will be a checkpoint...
+
+        # checkpoint_model = self.env["connector.checkpoint"]
+        # model_model = self.env["ir.model"]
+        # model = model_model.search([("model", "=", "product.product")])
+        # for product in self:
+        #     points = checkpoint_model.search(
+        #         [
+        #             ("model_id", "=", model.id),
+        #             ("record_id", "=", product.id),
+        #             ("state", "=", "need_review"),
+        #         ],
+        #         limit=1,
+        #     )
+        #     product.has_checkpoint = bool(points)
+
         for product in self:
-            points = checkpoint_model.search(
-                [
-                    ("model_id", "=", model.id),
-                    ("record_id", "=", product.id),
-                    ("state", "=", "need_review"),
-                ],
-                limit=1,
-            )
-            product.has_checkpoint = bool(points)
+            product.has_checkpoint = bool(product.activity_ids)
 
     has_checkpoint = fields.Boolean(
         compute="_compute_has_checkpoint", string="Has Checkpoint"
