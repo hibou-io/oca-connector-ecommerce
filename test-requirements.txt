@@ -1,0 +1,2 @@
+odoo-addon-connector_base_product @ git+https://github.com/OCA/connector@refs/pull/444/head#subdirectory=setup/connector_base_product
+odoo-addon-sale_automatic_workflow_payment_mode @ git+https://github.com/OCA/sale-workflow@refs/pull/2321/head#subdirectory=setup/sale_automatic_workflow_payment_mode
